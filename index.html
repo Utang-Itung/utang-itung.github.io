@@ -586,7 +586,7 @@ function tryExample() {
   nav("/hasil");
 }
 function askReset() {
-  openModal('<div class="dialog"><h3>Hapus semua data?</h3>' +
+  openModal('<div class="dialog"><h3>reset data?</h3>' +
     '<p class="small muted" style="margin-top:6px">Riwayat, pinjaman, data keuangan, dan draf angka akan dihapus dari perangkat ini. Tindakan ini tidak bisa dibatalkan.</p>' +
     '<div class="actions"><button class="btn btn-outline" onclick="closeModal()">Batal</button>' +
     '<button class="btn btn-primary" onclick="resetAll()">Hapus semua</button></div></div>');
@@ -1253,7 +1253,7 @@ function pasangTombolUnduh() {
   var unduh = document.createElement("button");
   unduh.className = "link-danger";
   unduh.style.color = "var(--green)";
-  unduh.textContent = "Unduh versi file HTML";
+  unduh.textContent = "unduh versi offline";
   unduh.onclick = unduhOffline;
   kotak.appendChild(unduh);
   kotak.appendChild(hapus);
