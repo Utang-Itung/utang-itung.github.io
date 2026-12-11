@@ -1213,5 +1213,54 @@ function render() {
 window.addEventListener("hashchange", function () { closeModal(); window.scrollTo(0, 0); render(); });
 render();
 </script>
+  <script>
+function unduhOffline() {
+  var logo = "/logo" + ".png";
+  function ambil(url) {
+    return fetch(url, { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error(url);
+      return r;
+    });
+  }
+  Promise.all([
+    ambil(location.pathname).then(function (r) { return r.text(); }),
+    ambil(logo).then(function (r) { return r.blob(); }).then(function (b) {
+      return new Promise(function (ok, gagal) {
+        var f = new FileReader();
+        f.onload = function () { ok(f.result); };
+        f.onerror = gagal;
+        f.readAsDataURL(b);
+      });
+    })
+  ]).then(function (h) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([h[0].split(logo).join(h[1])], { type: "text/html" }));
+    a.download = "UtangItung.html";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    toast("UtangItung.html sedang diunduh");
+  }).catch(function () {
+    toast("Gagal mengunduh. Cek koneksi internetmu.", "err");
+  });
+}
+function pasangTombolUnduh() {
+  var hapus = document.querySelector("footer.site .link-danger");
+  if (!hapus || location.protocol === "file:") return;
+  var kotak = document.createElement("div");
+  kotak.style.cssText = "display:flex;flex-direction:column;align-items:flex-start;gap:8px";
+  hapus.parentNode.insertBefore(kotak, hapus);
+  var unduh = document.createElement("button");
+  unduh.className = "link-danger";
+  unduh.style.color = "var(--green)";
+  unduh.textContent = "Unduh versi 1 file HTML";
+  unduh.onclick = unduhOffline;
+  kotak.appendChild(unduh);
+  kotak.appendChild(hapus);
+}
+var renderAsli = render;
+render = function () { renderAsli(); pasangTombolUnduh(); };
+pasangTombolUnduh();
+</script>
 </body>
 </html>
